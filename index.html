@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentence Spotlight - Unit 9 Social Issues</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       START SCREEN
+       ════════════════════════════════ -->
+  <div id="start-screen">
+    <div class="spotlight-icon">&#128294;</div>
+    <h1>Sentence Spotlight</h1>
+    <p class="subtitle">Unit 9 - Social Issues | Sentence Selection</p>
+    <div class="start-info">
+      <h3>How to Play</h3>
+      <ul>
+        <li>Read the word and its meaning at the top</li>
+        <li>Hover over each sentence to "spotlight" it</li>
+        <li>Click the sentence that shows the word's meaning</li>
+        <li>Wrong answers will come back later — keep trying!</li>
+        <li>Finish when all 10 words are answered correctly</li>
+      </ul>
+    </div>
+    <button class="btn" onclick="startGame()">Start Spotlighting</button>
+  </div>
+
+  <!-- ════════════════════════════════
+       GAME SCREEN
+       ════════════════════════════════ -->
+  <div id="game-screen">
+    <div class="game-container">
+
+      <!-- Progress -->
+      <div class="progress-bar-wrap">
+        <div class="progress-text">
+          <span id="progress-label">0 / 10 completed</span>
+          <span id="mistakes-label">Mistakes: 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Game area (animated) -->
+      <div id="game-area">
+        <!-- Word + definition -->
+        <div id="word-display" class="word-display"></div>
+
+        <!-- Prompt -->
+        <div class="prompt-text">Choose the sentence that shows this <span class="prompt-highlight">word's meaning</span>:</div>
+
+        <!-- Options -->
+        <div id="options" class="options"></div>
+
+        <!-- Feedback -->
+        <div class="feedback" id="feedback"></div>
+
+        <!-- Next button -->
+        <button class="next-btn" id="next-btn" onclick="nextStep()">Next</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       WIN SCREEN
+       ════════════════════════════════ -->
+  <div id="win-screen">
+    <div class="win-card">
+      <div class="trophy">&#127775;</div>
+      <h2>All Words Spotted!</h2>
+      <p class="win-sub">You've correctly identified all 10 sentences!</p>
+      <div class="win-stats">
+        <div class="win-stat">
+          <div class="stat-num" id="total-answered">0</div>
+          <div class="stat-label">Total Answers</div>
+        </div>
+        <div class="win-stat">
+          <div class="stat-num" id="total-mistakes">0</div>
+          <div class="stat-label">Mistakes</div>
+        </div>
+      </div>
+      <div id="retry-summary" class="retry-summary"></div>
+      <button class="btn" onclick="startGame()">Play Again</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       SCRIPTS
+       ════════════════════════════════ -->
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+
+</body>
+</html>
